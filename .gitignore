@@ -38,3 +38,6 @@ coverage
 .nyc_output
 .vercel
 .env*.local
+
+# Generated pronunciation audio (decoded from audio-b64/ at build time)
+apps/day2-verbs/public/audio/verbs/*.mp3

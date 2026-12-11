@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { verbData, allVerbs } from "../lib/verbData";
 import { VerbCard } from "./VerbCard";
 
@@ -12,7 +12,14 @@ export const LearnTab = memo(function LearnTab() {
   }, []);
 
   const currentGroup = verbData.find((g) => g.id === activeGroup);
-  const visibleVerbs = activeGroup === "all" ? allVerbs : (currentGroup?.verbs ?? []);
+  const visibleVerbs = useMemo(() => {
+    const verbs =
+      activeGroup === "all" ? allVerbs : (currentGroup?.verbs ?? []);
+    // Alphabetical order by infinitive (present form), like Emma's paper list.
+    return [...verbs].sort((a, b) =>
+      a.present.toLowerCase().localeCompare(b.present.toLowerCase()),
+    );
+  }, [activeGroup, currentGroup]);
 
   return (
     <div className="space-y-4">

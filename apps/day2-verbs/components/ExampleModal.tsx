@@ -1,7 +1,6 @@
 "use client";
 
 import { memo, useCallback, useEffect } from "react";
-import { useSpeech } from "../lib/useSpeech";
 import type { ExampleResult } from "../lib/useDictionaryExample";
 
 interface ExampleModalProps {
@@ -23,8 +22,6 @@ export const ExampleModal = memo(function ExampleModal({
   result,
   onRefresh,
 }: ExampleModalProps) {
-  const { speak } = useSpeech();
-
   // Close on escape key
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -49,14 +46,6 @@ export const ExampleModal = memo(function ExampleModal({
   if (!open) {
     return null;
   }
-
-  const handleSpeak = () => {
-    if (result?.example && !result.example.startsWith("No verb")) {
-      speak(result.example);
-    }
-  };
-
-  const hasValidExample = result?.example && !result.example.startsWith("No verb");
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -132,16 +121,6 @@ export const ExampleModal = memo(function ExampleModal({
 
             {/* Action buttons */}
             <div className="flex gap-2">
-              {/* Listen button */}
-              {hasValidExample && (
-                <button
-                  onClick={handleSpeak}
-                  className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 font-bold text-white transition-all hover:bg-indigo-700"
-                >
-                  <span>🔊</span> Listen
-                </button>
-              )}
-
               {/* Another example button */}
               <button
                 onClick={onRefresh}

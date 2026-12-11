@@ -11,14 +11,14 @@ interface VerbCardProps {
 }
 
 export const VerbCard = memo(function VerbCard({ verb }: VerbCardProps) {
-  const { speak } = useSpeech();
+  const { speak, audioState } = useSpeech();
   const { result, loading, error, fetchExample, clear } = useDictionaryExample();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedWord, setSelectedWord] = useState("");
 
   const handlePlay = useCallback(
     (word: string) => {
-      speak(word);
+      void speak(word);
     },
     [speak]
   );
@@ -83,6 +83,11 @@ export const VerbCard = memo(function VerbCard({ verb }: VerbCardProps) {
             <span>🔊</span> {verb.participle}
           </button>
         </div>
+        {audioState === "unavailable" && (
+          <p className="mt-2 text-center text-[11px] font-semibold text-rose-500">
+            🔇 Audio no disponible en este dispositivo
+          </p>
+        )}
       </div>
 
       {/* Example Modal */}

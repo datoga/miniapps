@@ -1,22 +1,35 @@
 "use client";
 
 import { memo, useCallback, useState } from "react";
-import { verbData } from "../lib/verbData";
+import { verbData, allVerbs } from "../lib/verbData";
 import { VerbCard } from "./VerbCard";
 
 export const LearnTab = memo(function LearnTab() {
-  const [activeGroup, setActiveGroup] = useState(verbData[0]?.id ?? "");
+  const [activeGroup, setActiveGroup] = useState("all");
 
   const handleGroupChange = useCallback((id: string) => {
-    setActiveGroup(id);
+    setActiveGroup((current) => (current === id ? "all" : id));
   }, []);
 
   const currentGroup = verbData.find((g) => g.id === activeGroup);
+  const visibleVerbs = activeGroup === "all" ? allVerbs : (currentGroup?.verbs ?? []);
 
   return (
     <div className="space-y-4">
       {/* Group Selector */}
       <div className="no-scrollbar flex gap-2 overflow-x-auto pb-2">
+        <button
+          key="all"
+          type="button"
+          onClick={() => handleGroupChange("all")}
+          className={`whitespace-nowrap rounded-full border-2 px-5 py-2 text-[10px] font-extrabold transition-all ${
+            activeGroup === "all"
+              ? "border-indigo-600 bg-indigo-600 text-white shadow-md"
+              : "border-slate-100 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-800"
+          }`}
+        >
+          All <span className="font-normal opacity-50">({allVerbs.length})</span>
+        </button>
         {verbData.map((group) => (
           <button
             key={group.id}
@@ -35,7 +48,7 @@ export const LearnTab = memo(function LearnTab() {
 
       {/* Verb Cards */}
       <div className="space-y-2">
-        {currentGroup?.verbs.map((verb) => (
+        {visibleVerbs.map((verb) => (
           <VerbCard key={verb.present} verb={verb} />
         ))}
       </div>

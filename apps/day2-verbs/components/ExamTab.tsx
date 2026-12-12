@@ -7,7 +7,7 @@ import { useExamHistory, type ExamResult } from "../lib/useExamHistory";
 import { verbData, type Verb } from "../lib/verbData";
 import { ConfirmModal } from "./ConfirmModal";
 
-type VerbField = "present" | "past" | "participle" | "meaning";
+type VerbField = "present" | "past" | "participle";
 
 interface ExamQuestion {
   verb: Verb;
@@ -29,7 +29,6 @@ const labels: Record<VerbField, string> = {
   present: "Present",
   past: "Past",
   participle: "Participle",
-  meaning: "Translation",
 };
 
 function shuffleArray<T>(array: T[]): T[] {
@@ -136,8 +135,8 @@ export const ExamTab = memo(function ExamTab() {
     const selected = shuffled.slice(0, Math.min(config.questionCount, maxQuestions));
 
     return selected.map((verb) => {
-      const types: VerbField[] = ["present", "past", "participle", "meaning"];
-      const clueIndex = Math.floor(Math.random() * 4);
+      const types: VerbField[] = ["present", "past", "participle"];
+      const clueIndex = Math.floor(Math.random() * types.length);
       const clueType = types[clueIndex] ?? "present";
       const missing = types.filter((_, i) => i !== clueIndex);
 
@@ -669,8 +668,7 @@ export const ExamTab = memo(function ExamTab() {
 
         {/* Question Card */}
         <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-xl dark:border-slate-600 dark:bg-slate-800/50">
-          {(["present", "past", "participle", "meaning"] as VerbField[]).map((type, index) => {
-            const isMeaning = type === "meaning";
+          {(["present", "past", "participle"] as VerbField[]).map((type, index) => {
             const isClue = type === currentQuestion.clueType;
 
             return (
@@ -681,7 +679,7 @@ export const ExamTab = memo(function ExamTab() {
                 <span className="slot-label">{labels[type]}</span>
                 {isClue ? (
                   <div
-                    className={`flex-1 text-lg font-black text-indigo-600 dark:text-indigo-300 ${!isMeaning ? "uppercase" : ""}`}
+                    className="flex-1 text-lg font-black uppercase text-indigo-600 dark:text-indigo-300"
                   >
                     {currentQuestion.verb[type]}
                   </div>
@@ -695,7 +693,7 @@ export const ExamTab = memo(function ExamTab() {
                     type="text"
                     value={inputs[type] || ""}
                     onChange={(e) => handleInputChange(type, e.target.value)}
-                    className={`flex-1 border-b-2 border-slate-200 bg-transparent p-1 text-lg font-bold outline-none focus:border-indigo-400 dark:border-slate-500 dark:text-white dark:focus:border-indigo-400 ${!isMeaning ? "uppercase" : ""}`}
+                    className="flex-1 border-b-2 border-slate-200 bg-transparent p-1 text-lg font-bold uppercase outline-none focus:border-indigo-400 dark:border-slate-500 dark:text-white dark:focus:border-indigo-400"
                     autoComplete="off"
                   />
                 )}
@@ -833,7 +831,7 @@ export const ExamTab = memo(function ExamTab() {
 
                 {expandedQuestion === index && (
                   <div className="mt-3 space-y-1 border-t border-slate-200 pt-3 dark:border-slate-600">
-                    {(["present", "past", "participle", "meaning"] as VerbField[]).map((type) => {
+                    {(["present", "past", "participle"] as VerbField[]).map((type) => {
                       const isClue = type === q.clueType;
                       const userAnswer = q.userAnswers[type] || "";
                       const correctAnswer = q.verb[type];

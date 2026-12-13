@@ -27,6 +27,8 @@ export const verbData: VerbGroup[] = [
     verbs: [
       { present: "cost", past: "cost", participle: "cost", meaning: "Costar" },
       { present: "cut", past: "cut", participle: "cut", meaning: "Cortar" },
+      { present: "hit", past: "hit", participle: "hit", meaning: "Golpear" },
+      { present: "hurt", past: "hurt", participle: "hurt", meaning: "Doler" },
     ],
   },
   {
@@ -41,6 +43,12 @@ export const verbData: VerbGroup[] = [
       { present: "drive", past: "drove", participle: "driven", meaning: "Conducir" },
       { present: "eat", past: "ate", participle: "eaten", meaning: "Comer" },
       { present: "fall", past: "fell", participle: "fallen", meaning: "Caer" },
+      { present: "forget", past: "forgot", participle: "forgotten", meaning: "Olvidar" },
+      { present: "forgive", past: "forgave", participle: "forgiven", meaning: "Perdonar" },
+      { present: "freeze", past: "froze", participle: "frozen", meaning: "Congelar" },
+      { present: "give", past: "gave", participle: "given", meaning: "Dar" },
+      { present: "hide", past: "hid", participle: "hidden", meaning: "Esconder" },
+      { present: "know", past: "knew", participle: "known", meaning: "Saber" },
     ],
   },
   {
@@ -51,6 +59,9 @@ export const verbData: VerbGroup[] = [
       { present: "become", past: "became", participle: "become", meaning: "Convertirse" },
       { present: "come", past: "came", participle: "come", meaning: "Venir" },
       { present: "do", past: "did", participle: "done", meaning: "Hacer" },
+      { present: "fly", past: "flew", participle: "flown", meaning: "Volar" },
+      { present: "go", past: "went", participle: "gone", meaning: "Ir" },
+      { present: "grow", past: "grew", participle: "grown", meaning: "Crecer" },
     ],
   },
   {
@@ -58,6 +69,7 @@ export const verbData: VerbGroup[] = [
     label: "verbs with 2nd and 3rd forms ending in d",
     verbs: [
       { present: "bleed", past: "bled", participle: "bled", meaning: "Sangrar" },
+      { present: "feed", past: "fed", participle: "fed", meaning: "Alimentar" },
     ],
   },
   {
@@ -68,6 +80,8 @@ export const verbData: VerbGroup[] = [
       { present: "build", past: "built", participle: "built", meaning: "Construir" },
       { present: "burn", past: "burnt", participle: "burnt", meaning: "Quemar" },
       { present: "dream", past: "dreamt", participle: "dreamt", meaning: "Soñar" },
+      { present: "feel", past: "felt", participle: "felt", meaning: "Sentir" },
+      { present: "keep", past: "kept", participle: "kept", meaning: "Guardar" },
     ],
   },
   {
@@ -78,6 +92,16 @@ export const verbData: VerbGroup[] = [
       { present: "buy", past: "bought", participle: "bought", meaning: "Comprar" },
       { present: "catch", past: "caught", participle: "caught", meaning: "Coger" },
       { present: "dig", past: "dug", participle: "dug", meaning: "Cavar" },
+      { present: "fight", past: "fought", participle: "fought", meaning: "Luchar" },
+      { present: "find", past: "found", participle: "found", meaning: "Encontrar" },
+      { present: "get", past: "got", participle: "got", meaning: "Conseguir" },
+      { present: "hang", past: "hung", participle: "hung", meaning: "Colgar" },
+      { present: "have", past: "had", participle: "had", meaning: "Tener" },
+      { present: "hear", past: "heard", participle: "heard", meaning: "Oír" },
+      { present: "hold", past: "held", participle: "held", meaning: "Sujetar" },
+      { present: "lay", past: "laid", participle: "laid", meaning: "Poner" },
+      { present: "lead", past: "led", participle: "led", meaning: "Guiar" },
+      { present: "learn", past: "learnt", participle: "learnt", meaning: "Aprender" },
     ],
   },
 ];
